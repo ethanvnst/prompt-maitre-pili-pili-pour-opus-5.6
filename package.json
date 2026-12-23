@@ -1,0 +1,44 @@
+{
+  "name": "pili-pili-maison",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Jeu de plis et de paris pour 2 à 8 téléphones sur le même Wi-Fi (adaptation maison non officielle)",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "start": "node dist/serveur.cjs",
+    "build": "vite build && node scripts/construire-serveur.mjs",
+    "dev": "node scripts/dev.mjs",
+    "types": "tsc --noEmit",
+    "test": "node --test tests/*.test.ts",
+    "exe": "node scripts/empaqueter-exe.mjs"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "motion": "^15.0.3",
+    "nosleep.js": "^0.12.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "socket.io": "^4.8.4",
+    "socket.io-client": "^4.8.4"
+  },
+  "devDependencies": {
+    "@fontsource/barlow-semi-condensed": "^5.3.1",
+    "@fontsource/bowlby-one": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "esbuild": "^0.28.2",
+    "postject": "^1.0.0-alpha.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}

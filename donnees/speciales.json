@@ -1,0 +1,9 @@
+[
+  { "id": "double-valeur", "source": "officiel_verifie", "nom": "Double valeur", "texte": "Vaut 25 ou 52 : tu choisis en la jouant.", "effet": "double", "valeurs": [25, 52] },
+  { "id": "tiki-maudit", "source": "reconstitue", "nom": "Tiki maudit", "texte": "Ne gagne jamais. Qui remporte ce pli prend 1 Pili de plus.", "effet": "tiki" },
+  { "id": "volte-face", "source": "reconstitue", "nom": "Volte-face", "texte": "Ne gagne jamais. L'ordre des cartes s'inverse pour ce pli.", "effet": "inversion" },
+  { "id": "baillon", "source": "reconstitue", "nom": "Bâillon", "texte": "Ne gagne jamais. La carte de la personne visée ne peut pas gagner ce pli.", "effet": "baillon" },
+  { "id": "troc-force", "source": "reconstitue", "nom": "Troc forcé", "texte": "Ne gagne jamais. À la fin du pli, échange toute ta main avec la personne visée.", "effet": "troc" },
+  { "id": "courant-dair", "source": "reconstitue", "nom": "Courant d'air", "texte": "Ne gagne jamais. Le pli s'envole chez la personne à gauche de son gagnant.", "effet": "deviation" },
+  { "id": "extincteur", "source": "reconstitue", "nom": "Extincteur", "texte": "Ne gagne jamais. Le pli est annulé : personne ne le remporte.", "effet": "annulation" }
+]

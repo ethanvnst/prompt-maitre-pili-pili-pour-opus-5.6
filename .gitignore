@@ -1,0 +1,9 @@
+node_modules/
+runtime/
+dist-exe/
+livraison/
+dist/
+.env
+.env.*
+*.log
+.DS_Store

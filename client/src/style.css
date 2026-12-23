@@ -1,0 +1,96 @@
+@import '@fontsource/bowlby-one/latin-400.css';
+@import '@fontsource/barlow-semi-condensed/latin-500.css';
+@import '@fontsource/barlow-semi-condensed/latin-600.css';
+@import '@fontsource/barlow-semi-condensed/latin-700.css';
+@import 'tailwindcss';
+
+@theme {
+  --font-titre: 'Bowlby One', 'Arial Black', Impact, sans-serif;
+  --font-sans: 'Barlow Semi Condensed', 'Avenir Next Condensed', 'Roboto Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --color-encre: #1a1210;
+  --color-craie: #fff2d8;
+  --color-fond: var(--fond);
+  --color-fond2: var(--fond2);
+  --color-tapis: var(--tapis);
+  --color-vif: var(--vif);
+  --color-soleil: var(--soleil);
+  --color-doux: var(--doux);
+}
+
+/* Classique : étiquette d'allumettes, vert bouteille, rouge et jaune francs. */
+:root, [data-mode='classique'] {
+  --fond: #0b3a2c; --fond2: #0f4736; --tapis: #072a20;
+  --vif: #e8392b; --soleil: #ffc42e; --doux: #a9cdb9;
+}
+/* Extra Spicy : affiche psychédélique, aubergine, magenta et citron vert. */
+[data-mode='extra'] {
+  --fond: #2b0b45; --fond2: #3b1160; --tapis: #1c062f;
+  --vif: #ff2f86; --soleil: #c9f23a; --doux: #cbb0e6;
+}
+/* Fusion : braise et turquoise. */
+[data-mode='fusion'] {
+  --fond: #4a0f12; --fond2: #5e1615; --tapis: #300709;
+  --vif: #ff5a1f; --soleil: #41e0cf; --doux: #ecb9a4;
+}
+
+@layer base {
+  html, body, #racine { height: 100%; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--color-fond); color: var(--color-craie);
+    font-family: var(--font-sans); font-weight: 500; font-size: 1.0625rem; line-height: 1.35;
+    overscroll-behavior: none; -webkit-tap-highlight-color: transparent;
+    user-select: none; -webkit-user-select: none;
+  }
+  input, textarea { user-select: text; -webkit-user-select: text; }
+  /* Le grand écran grossit tout avec la taille de la télé. */
+  html.grand-ecran { font-size: clamp(12px, min(1.17vw, 2.08vh), 40px); }
+  button { cursor: pointer; touch-action: manipulation; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-soleil); outline-offset: 2px; }
+  svg text { font-family: var(--font-titre); }
+}
+
+.ecran { background: var(--color-fond); color: var(--color-craie); transition: background-color .4s; }
+
+/* Boutons « imprimés » : aplat, contour encre, tranche en dessous qui s'écrase à l'appui. */
+.bouton {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 52px; padding: .5rem 1.25rem; border-radius: 14px;
+  font-weight: 700; font-size: 1.125rem; line-height: 1.15; text-align: center;
+  color: var(--color-encre); background: var(--color-soleil);
+  border: 2.5px solid var(--color-encre); box-shadow: 0 4px 0 var(--color-encre);
+  transition: transform .08s, box-shadow .08s, background-color .2s;
+}
+.bouton:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 0 0 var(--color-encre); }
+.bouton:disabled { background: color-mix(in srgb, var(--color-fond2) 70%, #888 30%); background: var(--color-fond2); color: var(--color-doux); box-shadow: none; border-color: transparent; }
+.bouton-vif { background: var(--color-vif); color: #fff; }
+.bouton-calme { background: transparent; color: var(--color-craie); border-color: color-mix(in srgb, var(--color-doux) 55%, transparent); box-shadow: none; font-size: 1rem; min-height: 46px; }
+.bouton-calme:active:not(:disabled) { transform: none; background: var(--color-fond2); }
+
+.panneau { background: var(--color-fond2); border-radius: 18px; }
+.etiquette { background: var(--color-craie); color: var(--color-encre); border-radius: 14px; border: 2.5px solid var(--color-encre); }
+.champ {
+  width: 100%; min-height: 54px; padding: .5rem 1rem; border-radius: 14px; font-size: 1.25rem; font-weight: 600;
+  background: var(--color-craie); color: var(--color-encre); border: 2.5px solid var(--color-encre);
+}
+.champ::placeholder { color: #8a7a68; }
+
+.chiffres { font-variant-numeric: tabular-nums; }
+.defile { overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+
+@keyframes appel { 0%, 100% { box-shadow: 0 0 0 3px var(--color-soleil); } 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--color-soleil) 45%, transparent); } }
+.appel { animation: appel 1.3s ease-in-out infinite; }
+@keyframes ecoule { from { transform: scaleX(var(--depart, 1)); } to { transform: scaleX(0); } }
+@keyframes tourne-lent { to { transform: rotate(360deg); } }
+.tourne-lent { animation: tourne-lent 240s linear infinite; transform-origin: center; }
+@media (prefers-reduced-motion: reduce) {
+  .appel, .tourne-lent { animation: none; }
+  .appel { box-shadow: 0 0 0 4px var(--color-soleil); }
+}
+
+input[type='range'] { appearance: none; width: 100%; height: 36px; background: transparent; }
+input[type='range']::-webkit-slider-runnable-track { height: 10px; border-radius: 5px; background: var(--color-craie); }
+input[type='range']::-moz-range-track { height: 10px; border-radius: 5px; background: var(--color-craie); }
+input[type='range']::-webkit-slider-thumb { appearance: none; width: 34px; height: 34px; margin-top: -12px; border-radius: 50%; background: var(--color-vif); border: 3px solid var(--color-encre); }
+input[type='range']::-moz-range-thumb { width: 30px; height: 30px; border-radius: 50%; background: var(--color-vif); border: 3px solid var(--color-encre); }
